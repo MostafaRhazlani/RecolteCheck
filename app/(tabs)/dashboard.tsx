@@ -1,4 +1,5 @@
 import { useAuth } from '@/src/presentation/context/AuthContext';
+import { useHarvests } from '@/src/presentation/context/HarvestContext';
 import { usePlots } from '@/src/presentation/context/PlotContext';
 import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
@@ -15,6 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 export default function DashboardScreen() {
     const { user, logout, isSubmitting } = useAuth();
     const { plots } = usePlots();
+    const { harvests } = useHarvests();
     const insets = useSafeAreaInsets();
     const router = useRouter();
 
@@ -84,12 +86,12 @@ export default function DashboardScreen() {
                     </View>
                     <View className="flex-1 bg-white dark:bg-gray-800 rounded-2xl p-4 items-center border border-gray-200 dark:border-gray-700 shadow-sm">
                         <Feather name="sun" size={24} color="#6B7280" className="mb-2" />
-                        <Text className="text-gray-900 dark:text-white text-xl font-extrabold mt-1">0</Text>
+                        <Text className="text-gray-900 dark:text-white text-xl font-extrabold mt-1">{harvests.length}</Text>
                         <Text className="text-gray-500 dark:text-gray-400 text-xs mt-1 font-medium">Harvests</Text>
                     </View>
                     <View className="flex-1 bg-white dark:bg-gray-800 rounded-2xl p-4 items-center border border-gray-200 dark:border-gray-700 shadow-sm">
                         <Feather name="bar-chart-2" size={24} color="#6B7280" className="mb-2" />
-                        <Text className="text-gray-900 dark:text-white text-xl font-extrabold mt-1">0 kg</Text>
+                        <Text className="text-gray-900 dark:text-white text-xl font-extrabold mt-1">{harvests.reduce((s, h) => s + h.weightKg, 0).toFixed(1)} kg</Text>
                         <Text className="text-gray-500 dark:text-gray-400 text-xs mt-1 font-medium">Total Yield</Text>
                     </View>
                 </View>
@@ -100,7 +102,7 @@ export default function DashboardScreen() {
                 <TouchableOpacity
                     className="flex-row items-center bg-white dark:bg-gray-800 rounded-2xl p-4 mb-3 border border-gray-200 dark:border-gray-700 shadow-sm"
                     activeOpacity={0.7}
-                    onPress={() => router.push('/(tabs)/plots')}
+                    onPress={() => router.push('/(tabs)/plots' as any)}
                 >
                     <View className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/50 justify-center items-center mr-4">
                         <Feather name="plus" size={24} color="#10B981" />
@@ -108,17 +110,6 @@ export default function DashboardScreen() {
                     <View className="flex-1">
                         <Text className="text-gray-900 dark:text-white font-bold text-base">Add a Plot</Text>
                         <Text className="text-gray-500 dark:text-gray-400 text-[13px] mt-1">Register your farming plots</Text>
-                    </View>
-                    <Feather name="chevron-right" size={22} color="#9CA3AF" />
-                </TouchableOpacity>
-
-                <TouchableOpacity className="flex-row items-center bg-white dark:bg-gray-800 rounded-2xl p-4 mb-3 border border-gray-200 dark:border-gray-700 shadow-sm" activeOpacity={0.7}>
-                    <View className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/50 justify-center items-center mr-4">
-                        <Feather name="clipboard" size={22} color="#10B981" />
-                    </View>
-                    <View className="flex-1">
-                        <Text className="text-gray-900 dark:text-white font-bold text-base">Record Harvest</Text>
-                        <Text className="text-gray-500 dark:text-gray-400 text-[13px] mt-1">Log weight, date and zone</Text>
                     </View>
                     <Feather name="chevron-right" size={22} color="#9CA3AF" />
                 </TouchableOpacity>

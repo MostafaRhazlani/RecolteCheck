@@ -8,6 +8,7 @@ import '../global.css';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AuthProvider, useAuth } from '@/src/presentation/context/AuthContext';
+import { HarvestProvider } from '@/src/presentation/context/HarvestContext';
 import { PlotProvider } from '@/src/presentation/context/PlotContext';
 import { ActivityIndicator, View } from 'react-native';
 
@@ -64,7 +65,9 @@ export default function RootLayout() {
   return (
     <AuthProvider>
       <PlotProvider>
-        <RootLayoutNav />
+        <HarvestProvider>
+          <RootLayoutNav />
+        </HarvestProvider>
       </PlotProvider>
     </AuthProvider>
   );

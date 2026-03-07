@@ -1,5 +1,5 @@
 import { Feather } from '@expo/vector-icons';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
     ActivityIndicator,
     Alert,
@@ -10,12 +10,10 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Plot } from '@/src/domain/models/Plot';
-import { usePlots } from '@/src/presentation/context/PlotContext';
 import PlotCard from '@/components/plots/PlotCard';
 import PlotFormModal from '@/components/plots/PlotFormModal';
-
-// ─── Plots Screen ──────────────────────────────────────────────────────────────
+import { Plot } from '@/src/domain/models/Plot';
+import { usePlots } from '@/src/presentation/context/PlotContext';
 
 export default function PlotsScreen() {
     const insets = useSafeAreaInsets();
@@ -42,10 +40,7 @@ export default function PlotsScreen() {
             `Are you sure you want to delete "${plot.name}"? This cannot be undone.`,
             [
                 { text: 'Cancel', style: 'cancel' },
-                {
-                    text: 'Delete', style: 'destructive',
-                    onPress: () => deletePlot(plot.id),
-                },
+                { text: 'Delete', style: 'destructive', onPress: () => deletePlot(plot.id) },
             ]
         );
     };
@@ -57,9 +52,7 @@ export default function PlotsScreen() {
                 style={{ paddingTop: Math.max(insets.top, 32) }}
                 className="flex-row justify-between items-center px-6 pb-4 bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-800 shadow-sm z-10"
             >
-                <Text className="text-gray-900 dark:text-white text-xl font-extrabold tracking-tight">
-                    My Plots
-                </Text>
+                <Text className="text-gray-900 dark:text-white text-xl font-extrabold tracking-tight">My Plots</Text>
                 <TouchableOpacity
                     className="flex-row items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500"
                     onPress={openAdd}
@@ -81,7 +74,6 @@ export default function PlotsScreen() {
                     <Text className="text-red-600 dark:text-red-400 text-center mt-3">{error}</Text>
                 </View>
             ) : plots.length === 0 ? (
-                /* ── Empty State ── */
                 <View className="flex-1 justify-center items-center px-8">
                     <View className="w-24 h-24 rounded-full bg-emerald-50 dark:bg-emerald-900/30 justify-center items-center mb-5">
                         <Feather name="map" size={40} color="#10B981" />
@@ -101,7 +93,6 @@ export default function PlotsScreen() {
                 </View>
             ) : (
                 <ScrollView className="flex-1 px-4 pt-5" contentContainerStyle={{ paddingBottom: 32 }}>
-                    {/* Summary badge */}
                     <View className="flex-row items-center mb-4 gap-2">
                         <View className="bg-emerald-50 dark:bg-emerald-900/30 px-3 py-1.5 rounded-full border border-emerald-200 dark:border-emerald-800">
                             <Text className="text-emerald-700 dark:text-emerald-400 text-sm font-semibold">
@@ -121,7 +112,6 @@ export default function PlotsScreen() {
                 </ScrollView>
             )}
 
-            {/* ── Form Modal ── */}
             <PlotFormModal
                 visible={modalVisible}
                 initial={editingPlot}

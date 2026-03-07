@@ -8,6 +8,7 @@ import '../global.css';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AuthProvider, useAuth } from '@/src/presentation/context/AuthContext';
+import { PlotProvider } from '@/src/presentation/context/PlotContext';
 import { ActivityIndicator, View } from 'react-native';
 
 function RootLayoutNav() {
@@ -62,7 +63,9 @@ function RootLayoutNav() {
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <RootLayoutNav />
+      <PlotProvider>
+        <RootLayoutNav />
+      </PlotProvider>
     </AuthProvider>
   );
 }

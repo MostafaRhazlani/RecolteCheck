@@ -1,6 +1,8 @@
 import { useAuth } from '@/src/presentation/context/AuthContext';
+import { usePlots } from '@/src/presentation/context/PlotContext';
 import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
+import { useRouter } from 'expo-router';
 import React from 'react';
 import {
     ActivityIndicator,
@@ -12,7 +14,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function DashboardScreen() {
     const { user, logout, isSubmitting } = useAuth();
+    const { plots } = usePlots();
     const insets = useSafeAreaInsets();
+    const router = useRouter();
 
     if (!user) {
         return (
@@ -75,7 +79,7 @@ export default function DashboardScreen() {
                 <View className="flex-row gap-3 mb-8">
                     <View className="flex-1 bg-white dark:bg-gray-800 rounded-2xl p-4 items-center border border-gray-200 dark:border-gray-700 shadow-sm">
                         <Feather name="map" size={24} color="#6B7280" className="mb-2" />
-                        <Text className="text-gray-900 dark:text-white text-xl font-extrabold mt-1">0</Text>
+                        <Text className="text-gray-900 dark:text-white text-xl font-extrabold mt-1">{plots.length}</Text>
                         <Text className="text-gray-500 dark:text-gray-400 text-xs mt-1 font-medium">Plots</Text>
                     </View>
                     <View className="flex-1 bg-white dark:bg-gray-800 rounded-2xl p-4 items-center border border-gray-200 dark:border-gray-700 shadow-sm">
@@ -93,7 +97,11 @@ export default function DashboardScreen() {
                 {/* ── Quick Actions ── */}
                 <Text className="text-gray-900 dark:text-white text-lg font-bold mb-4 tracking-tight">Quick Actions</Text>
 
-                <TouchableOpacity className="flex-row items-center bg-white dark:bg-gray-800 rounded-2xl p-4 mb-3 border border-gray-200 dark:border-gray-700 shadow-sm" activeOpacity={0.7}>
+                <TouchableOpacity
+                    className="flex-row items-center bg-white dark:bg-gray-800 rounded-2xl p-4 mb-3 border border-gray-200 dark:border-gray-700 shadow-sm"
+                    activeOpacity={0.7}
+                    onPress={() => router.push('/(tabs)/plots')}
+                >
                     <View className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/50 justify-center items-center mr-4">
                         <Feather name="plus" size={24} color="#10B981" />
                     </View>

@@ -1,6 +1,8 @@
-import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
-import { getAuth, Auth } from "firebase/auth";
-import { getDatabase, Database } from "firebase/database";
+import ReactNativeAsyncStorage from '@react-native-async-storage/async-storage';
+import { FirebaseApp, getApp, getApps, initializeApp } from "firebase/app";
+// @ts-expect-error - Firebase typings for React Native persistence are occasionally missing in some TypeScript versions
+import { Auth, getAuth, getReactNativePersistence, initializeAuth } from "firebase/auth";
+import { Database, getDatabase } from "firebase/database";
 
 // Firebase configuration
 const firebaseConfig = {
@@ -15,10 +17,20 @@ const firebaseConfig = {
 };
 
 // Singleton initialisation
-const app: FirebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+let app: FirebaseApp;
+let auth: Auth;
+const apps = getApps();
 
-// Exported service instances
-const auth: Auth = getAuth(app);
+if (apps.length === 0) {
+  app = initializeApp(firebaseConfig);
+  auth = initializeAuth(app, {
+    persistence: getReactNativePersistence(ReactNativeAsyncStorage)
+  });
+} else {
+  app = getApp();
+  auth = getAuth(app);
+}
+
 const database: Database = getDatabase(app);
 
 export { app, auth, database };
